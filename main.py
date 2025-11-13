@@ -2,6 +2,7 @@ from datetime import date
 from PySide6.QtWidgets import*
 from sqlalchemy import Date
 from modelo.aluno import Aluno
+from modelo.curso import Curso
 from persistencia.data_base import DataBase
 from visao.cad_aluno import Ui_Dialog
 from visao.tela_inicial import Ui_MainWindow
@@ -118,6 +119,8 @@ if __name__ == '__main__':
     db = DataBase()
     # al = Aluno(None, 'André', '111', date(1990,1, 1), 'Masculino', 'Quedas do Iguaçu' )
     # db.inserir(al)
+    curso = Curso(id=None, nome='Informática Integrado ao Ensino Médio')
+    db.inserir(curso)
     app = QApplication(sys.argv)
     window = TelaInicial()
     window.show()
